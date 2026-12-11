@@ -1,7 +1,6 @@
 # Respostas de IA com Áudio
 
-**Autor:** Kaiky Yoshio Ono Marins  
-**Categoria:** Python · IA generativa · Síntese de voz  
+**Categoria:** Python · IA generativa · Síntese de voz
 **Status:** Protótipo de estudo
 
 ## Visão geral
@@ -25,5 +24,3 @@ Exemplo de aplicação de terminal que recebe uma pergunta, consulta um modelo d
 ## Material e execução
 
 O código original está em [MATERIAL-ORIGINAL.txt](./MATERIAL-ORIGINAL.txt). Para testar, instale `openai` e `gTTS`, configure a chave de API no ambiente local e execute o exemplo em um ambiente com suporte à reprodução de áudio. O nome histórico do repositório menciona MP4, mas o exemplo documentado gera MP3.
-
-© 2026 Kaiky Yoshio Ono Marins.
