@@ -12,7 +12,7 @@ Exemplo de aplicação de terminal que recebe uma pergunta, consulta um modelo d
 - Entrada de perguntas pelo terminal.
 - Consulta a um modelo Llama por API.
 - Conversão de texto em áudio em português.
-- Salvamento do áudio como `resposta.mp3`.
+- Áudio opcional via Google gTTS em pasta temporária exclusiva. Feche o reprodutor antes de confirmar a remoção.
 
 ## Tecnologias
 
@@ -23,4 +23,4 @@ Exemplo de aplicação de terminal que recebe uma pergunta, consulta um modelo d
 
 ## Material e execução
 
-O código original está em [MATERIAL-ORIGINAL.txt](./MATERIAL-ORIGINAL.txt). Para testar, instale `openai` e `gTTS`, configure a chave de API no ambiente local e execute o exemplo em um ambiente com suporte à reprodução de áudio. O nome histórico do repositório menciona MP4, mas o exemplo documentado gera MP3.
+O exemplo revisado está em [MATERIAL-ORIGINAL.txt](./MATERIAL-ORIGINAL.txt). Para testar, instale `openai` e `gTTS`, configure a chave de API no ambiente local e execute o exemplo em um ambiente com suporte à reprodução de áudio. O nome histórico do repositório menciona MP4, mas o exemplo documentado gera MP3.

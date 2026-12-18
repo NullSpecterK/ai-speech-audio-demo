@@ -1,47 +1,36 @@
-MATERIAL ORIGINAL PRESERVADO
-
-Este arquivo guarda o conteúdo que antes estava no README.md. Ele foi preservado para manter os exemplos e anotações originais acessíveis durante a organização do portfólio.
-
-IMPORTANTE: valores que pareciam chaves de API foram substituídos por SUA_CHAVE_NVIDIA_AQUI. Use variáveis de ambiente para credenciais e nunca publique tokens.
-
---- CONTEÚDO ANTERIOR ---
-
-# Criando-ia-com-audio-de-fala-mp4
-from openai import OpenAI
-from gtts import gTTS
+# Estudo de voz com autorização separada
 import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-cliente = OpenAI(
-    api_key="",
-    base_url="https://integrate.api.nvidia.com/v1"
-)
 
-pergunta = input("O que deseja? Qual sua dúvida? ")
+def audio_opcional(texto, confirmar=input):
+    if confirmar("Enviar a resposta completa ao Google via gTTS para síntese? Digite SIM: ") != "SIM":
+        return
+    from gtts import gTTS
+    with TemporaryDirectory() as pasta:
+        destino = Path(pasta) / "voz.mp3"
+        gTTS(text=texto, lang="pt", timeout=15).save(str(destino))
+        print("Áudio temporário em", destino)
+        input("Feche o reprodutor e pressione Enter para apagar o arquivo.")
 
-resposta = cliente.chat.completions.create(
-    model="meta/llama-3.1-8b-instruct",
-    messages=[
-        {
-            "role": "user",
-            "content": pergunta
-        }
-    ]
-)
 
-texto = resposta.choices[0].message.content
+def main():
+    from openai import OpenAI
+    print("A pergunta será enviada à NVIDIA. Não inclua dados privados.")
+    pergunta = input("Pergunta: ").strip()
+    if not pergunta:
+        return
+    try:
+        cliente = OpenAI(api_key=os.environ["NVIDIA_API_KEY"], base_url="https://integrate.api.nvidia.com/v1", timeout=25)
+        resposta = cliente.chat.completions.create(
+            model="meta/llama-3.1-8b-instruct", messages=[{"role":"user","content":pergunta}])
+        texto = resposta.choices[0].message.content
+        print(texto)
+        audio_opcional(texto)
+    except Exception:
+        print("Não foi possível concluir a operação. Verifique o serviço e feche o reprodutor.")
 
-print("\nResposta:\n")
-print(texto)
 
-audio = gTTS(text=texto, lang="pt")
-audio.save("resposta.mp3")
-print("\nÁudio salvo em resposta.mp3")
-
-os.startfile("resposta.mp3")
-
-tts = gTTS(
-    text=texto,
-    lang="pt-br"
-)
-
-tts.save("resposta.mp3")
+if __name__ == "__main__":
+    main()
